@@ -70,12 +70,61 @@ Calling direct methods on devices allows for remote operations and commands to b
 `await take_direct_method(iotDeviceClient, productionLineMachine)`  
 
 ## Device Twin Data <a name="paragraph4"></a>
+![The screenshot of the device twin shows metadata, desired and reported properties.](https://github.com/dirrgin/SoftClientX/blob/main/twin.jpg)  
 
+Relevant general Information:
 
-## Another paragraph <a name="paragraph5"></a>
-The second paragraph text
+deviceId: Unique identifier for the device. In this example, OPCUA_Device_2_mwvgsu.
+etag and deviceEtag: Identifiers for concurrency control.
+**status**: Indicates whether the device is enabled or disabled.
+statusUpdateTime: Timestamp for the last status update.
+connectionState: Current connection state (e.g., Disconnected).
+**lastActivityTime**: The last recorded activity timestamp of the device.
+**cloudToDeviceMessageCount**: The number of cloud-to-device messages sent.
+modelId: Identifier for the device model.  
 
-## Another paragraph <a name="paragraph6"></a>
+Properties:
+
+**Desired Properties:**
+This section specifies the properties that the cloud application wants the device to follow.
+For instance, ProductionRate is set to 40.
+Metadata includes timestamps for when these properties were last updated.
+**Reported Properties:**
+This section contains properties reported by the device, reflecting the actual state of the device.
+Example: Errors list showing error statuses, ProductionRate reported as 40.
+Metadata reflects the last update times for these reported properties.  
+
+If you want to add properties directly to the device twin, edit the JSON file specifying a value for Production rate field. Simply extend the desired property like this:  
+`"ProductionRate" : 100`   
+
+## Direct Methods <a name="paragraph5"></a>
+Direct Methods in Azure IoT Hub allow you to remotely control and manage production line devices.  
+* The `take_direct_method function` is a listener for method requests from the Azure IoT Hub and handles them using predefined commands.
+* The request contains a name of the direct method (payload is not used, meaning it is `None` but you can modify if necessary), if that method exists, corresponding actions are executed.
+* As required, there are following direct methods:
+  *  emergency_stop: Invokes run_emergency_stop, which stops the machine.
+  * reset_err_status: Invokes run_res_err_status, which resets the error status of the machine.  
+
+Response Handling:
+After executing the commands, the function prepares a payload with the result.
+An HTTP status code (e.g., 200 for success, 404 for an unknown method) is attached to the response.
+The response is sent back to the Azure IoT Hub using MethodResponse.create_from_method_request and client.send_method_response.
+Note: If an exception occurs during method handling, it is caught and logged.
+
+### Example on calling a direct method
+Lets assume, that we want to stop a device. A `method_name` holds the name of the method (can be either "emergency_stop" or "reset_err_status"), a response_timeout_in_seconds variable should be increased to ensure the method will be issued successfully.  
+The code will look like this:   
+```
+stop_method = CloudToDeviceMethod(method_name="emergency_stop", payload=None, response_timeout_in_seconds=14)
+registry_manager.invoke_device_method(device_name, stop_method)
+```
+Having sent this request, SoftClientX Console will show:
+```
+Direct Method called: emergency_stop
+Emergency stop called. Success
+```
+
+## Business Logic <a name="paragraph6"></a>
 The second paragraph text
 
 ## Another paragraph <a name="paragraph7"></a>
