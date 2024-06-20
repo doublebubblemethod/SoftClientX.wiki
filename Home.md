@@ -44,16 +44,33 @@ Device connection success! #occurs multiple times, depending on how many devices
 ```
 
 ## Functionalities <a name="paragraph2"></a>
-The first paragraph text
+### Device Discovery and Connection:
+- Connects newly discovered devices to the production line and Azure IoT Hub.  
+- Continuously polls the OPC UA server to obtainUpdates.  
+- Sends Device-to-Cloud (D2C) messages and updates the device twin's reported properties.  
+- Monitors devices for errors, sends error reports to Azure IoT Hub.    
+- Invokes direct methods on devices as needed, enabling remote stop and reset error status.   
 
-### Sub paragraph <a name="subparagraph1"></a>
-This is a sub paragraph
+## Reading, Writing Data, and Calling Node-Methods <a name="paragraph3"></a>
+> Lets assume:  `productionLineMachine` is an instance of production line machine and `iotDeviceClient` is a representation (connected to IoT Hub) of the real device.
 
-## Another paragraph <a name="paragraph3"></a>
-The second paragraph text
+Useful functions to interact with `productionLineMachine`:  
+Update device properties calling a getDevProp() method on a machine object.  
+Call a set_prod_rate() method to remotely set a desired production rate. 
+Call a reset_err_status() function to reset error status after stopping it. 
 
-## Another paragraph <a name="paragraph4"></a>
-The second paragraph text
+Actions that can be issued on a IoT Hub device:  
+Sending device-to-cloud (D2C) message to the IoT Hub: 
+`await d2c(iotDeviceClient, productionLineMachine)`  
+Updating twin's reported properties:  
+`await twin_reported(iotDeviceClient, productionLineMachine)`  
+Receiving twin's desired properties:  
+`await receive_twin_desired(iotDeviceClient, productionLineMachine)`  
+Calling direct methods on devices allows for remote operations and commands to be executed:  
+`await take_direct_method(iotDeviceClient, productionLineMachine)`  
+
+## Device Twin Data <a name="paragraph4"></a>
+
 
 ## Another paragraph <a name="paragraph5"></a>
 The second paragraph text
