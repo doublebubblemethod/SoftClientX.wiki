@@ -70,7 +70,7 @@ Calling direct methods on devices allows for remote operations and commands to b
 `await take_direct_method(iotDeviceClient, productionLineMachine)`  
 
 ## Device Twin Data <a name="paragraph4"></a>
-![The screenshot of the device twin shows metadata, desired and reported properties.](https://github.com/dirrgin/SoftClientX/blob/main/twin.jpg)  
+![The screenshot of the device twin shows metadata, desired and reported properties.](https://github.com/doublebubblemethod/SoftClientX/blob/main/twin.jpg)  
 
 Relevant general Information:
 
