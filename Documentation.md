@@ -23,7 +23,7 @@ venv\Scripts\activate
 Install the Required Modules:
 
 `pip install asyncua asyncio azure.iot.hub azure.iot.device python-dotenv azure.servicebus`
-Set Up Environment Variables: Create a `.env` file in the project root directory and add your configuration settings (e.g., service bus access keys, IoT hub connection strings).
+Set Up Environment Variables: Create a `.env` file in the project root directory and add your configuration settings (e.g., service bus access keys, IoT hub connection strings). Also change a value in OPCUA_ENDPOINT environmental variable to your's host IP address.
 
 `touch .env`  
 
@@ -33,11 +33,11 @@ AZURE_IOT_HUB_CONNECTION_STRING=YourIoTHubConnectionString
 AZURE_SERVICE_BUS_CONNECTION_STRING=YourServiceBusConnectionString
 QUEUE_CREATE='QueueName'
 QUEUE_CONNECTIONS='QueueName'
+OPCUA_ENDPOINT='opc.tcp://someipaddress:4840/'
 ```
-Connect to a server by typing in your's host IP address into the connection string:
-`opcua_endpoint = "opc.tcp://someipaddress:4840/"`
+Start SoftClientX and SoftManagerX programs.  
 
-If both connection succeded, you will see in the console:
+If both connection succeed, you will see in the console:
 ```OPC UA connection success
 Device connection success! #occurs multiple times, depending on how many devices you have
 ```
@@ -48,8 +48,9 @@ Device connection success! #occurs multiple times, depending on how many devices
 - Continuously polls the OPC UA server to obtainUpdates.  
 - Sends Device-to-Cloud (D2C) messages and updates the device twin's reported properties.  
 - Monitors devices for errors, sends error reports to Azure IoT Hub.    
-- Invokes direct methods on devices as needed, enabling remote stop and reset error status.   
-
+- Invokes direct methods on devices as needed, enabling remote stop and reset error status.
+### Flow Chart <a name="subparagraph1"></a> 
+![the screenshot of the sample data](https://github.com/doublebubblemethod/SoftClientX/blob/733efd86f457f9e08faba24e7904c3ad53a63265/chart.jpg)
 ## Reading, Writing Data, and Calling Node-Methods <a name="paragraph3"></a>
 > Lets assume:  `productionLineMachine` is an instance of production line machine and `iotDeviceClient` is a representation (connected to IoT Hub) of the real device.
 
@@ -69,7 +70,7 @@ Calling direct methods on devices allows for remote operations and commands to b
 `await take_direct_method(iotDeviceClient, productionLineMachine)`  
 
 ## Device Twin Data <a name="paragraph4"></a>
-![The screenshot of the device twin shows metadata, desired and reported properties.](https://github.com/doublebubblemethod/SoftClientX/blob/main/twin.jpg)  
+![The screenshot of the device twin shows metadata, desired and reported properties.](https://github.com/doublebubblemethod/SoftClientX/blob/a09bc5dd4962bbadd22751308e8f062627200e52/twin.jpg)  
 
 Relevant general Information:
 
@@ -123,9 +124,4 @@ Direct Method called: emergency_stop
 Emergency stop called. Success
 ```
 
-## Business Logic <a name="paragraph6"></a>
-The second paragraph text
-
-## Another paragraph <a name="paragraph7"></a>
-The second paragraph text
  
