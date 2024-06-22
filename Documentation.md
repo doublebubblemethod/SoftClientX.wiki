@@ -1,12 +1,11 @@
 # Table of contents
 1. [Connection to the Device (OPC UA Server)](#paragraph1)
 2. [Functionalities](#paragraph2)
-    1. [Sub paragraph](#subparagraph1)
+    1. [Flow Chart](#subparagraph1)
 3. [Reading, Writing Data, and Calling Node-Methods](#paragraph3)
 4. [Device Twin Data](#paragraph4)
 5. [Direct Methods](#paragraph5)
 6. [Business Logic](#paragraph6)
-7. [Samples](#paragraph7)
 
 ## This is the introduction <a name="paragraph1"></a>
 Clone the Repository:
